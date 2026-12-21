@@ -1,0 +1,23 @@
+import { Module } from '@nestjs/common';
+import { ReviewService } from './review.service.js';
+import { ReviewController } from './review.controller.js';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ReviewEntity } from './entities/review.entity.js';
+import { MovieService } from '../movie/movie.service.js';
+import { MovieEntity } from '../movie/entities/movie.entitity.js';
+import { ActorEntity } from '../actor/entities/actor.entitiy.js';
+import { MoviePosterEntity } from '../movie/entities/poster. entity.js';
+
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([
+      ReviewEntity,
+      MovieEntity,
+      ActorEntity,
+      MoviePosterEntity,
+    ]),
+  ],
+  controllers: [ReviewController],
+  providers: [ReviewService, MovieService],
+})
+export class ReviewModule {}

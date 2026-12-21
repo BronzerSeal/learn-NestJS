@@ -5,6 +5,8 @@ import { MovieModule } from './movie/movie.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { getTypeOrmConfig } from './config/typeorm.config.js';
+import { ReviewModule } from './review/review.module.js';
+import { ActorModule } from './actor/actor.module.js';
 
 @Module({
   controllers: [AppController],
@@ -19,6 +21,8 @@ import { getTypeOrmConfig } from './config/typeorm.config.js';
       inject: [ConfigService],
     }),
     MovieModule,
+    ReviewModule,
+    ActorModule,
   ],
 })
 export class AppModule {}
