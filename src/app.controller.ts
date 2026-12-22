@@ -1,6 +1,15 @@
-import { Body, Controller, Get, Post, UsePipes } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Post,
+  UseGuards,
+  UsePipes,
+} from '@nestjs/common';
 import { AppService } from './app.service.js';
 import { StringtoLowercasePipe } from './common/pipes/string-to-lowercase.pipe.js';
+import { AuthGuard } from './common/guards/auth.guard.js';
+import { UserAgent } from './common/decorators/user-agent.decorator.js';
 
 @Controller('test')
 export class AppController {
@@ -15,5 +24,15 @@ export class AppController {
   @Post()
   create(@Body('title') title: string) {
     return `Movie ${title}`;
+  }
+
+  @UseGuards(AuthGuard)
+  @Get('@me')
+  getProfile(@UserAgent() userAgent: string) {
+    return {
+      id: 1,
+      username: 'brochahco',
+      userAgent,
+    };
   }
 }
