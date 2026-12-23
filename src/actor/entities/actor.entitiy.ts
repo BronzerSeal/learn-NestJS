@@ -11,7 +11,6 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import type { Relation } from 'typeorm';
-import { MovieEntity } from '../../movie/entities/movie.entitity.js';
 
 @Entity({ name: 'actors' })
 export class ActorEntity {
@@ -22,8 +21,8 @@ export class ActorEntity {
   @Column({ type: 'varchar', length: 64 })
   name: string;
 
-  @ManyToMany(() => MovieEntity, (movie) => movie.actors)
-  movies: Relation<MovieEntity[]>;
+  // @ManyToMany(() => MovieEntity, (movie) => movie.actors)
+  // movies: Relation<MovieEntity[]>;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

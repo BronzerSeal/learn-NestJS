@@ -10,7 +10,6 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import type { Relation } from 'typeorm';
-import { MovieEntity } from '../../movie/entities/movie.entitity.js';
 
 @Entity({ name: 'reviews' })
 export class ReviewEntity {
@@ -37,11 +36,11 @@ export class ReviewEntity {
   })
   movieId: string;
 
-  @ManyToOne(() => MovieEntity, (movie) => movie.reviews, {
-    onDelete: 'CASCADE',
-  })
-  @JoinColumn({ name: 'movie_id' })
-  movie: Relation<MovieEntity>;
+  // @ManyToOne(() => MovieEntity, (movie) => movie.reviews, {
+  //   onDelete: 'CASCADE',
+  // })
+  // @JoinColumn({ name: 'movie_id' })
+  // movie: Relation<MovieEntity>;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
