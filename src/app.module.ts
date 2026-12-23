@@ -1,31 +1,37 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
-import { MovieModule } from './movie/movie.module.js';
-import { ConfigModule } from '@nestjs/config';
-import { ReviewModule } from './review/review.module.js';
-import { ActorModule } from './actor/actor.module.js';
+// import { AppController } from './app.controller.js';
+// import { AppService } from './app.service.js';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { PrismaModule } from './prisma/prisma.module.js';
-import { LoggingMiddleware } from './common/middlewares/logger.middleware.js';
+import { GraphQLModule } from '@nestjs/graphql';
+import { getGraphQlConfig } from './config/graphql.config.js';
+import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+// import { LoggingMiddleware } from './common/middlewares/logger.middleware.js';
+import { AuthModule } from './auth/auth.module.js';
+import { UserModule } from './user/user.module.js';
 
 @Module({
-  controllers: [AppController],
-  providers: [AppService],
+  // controllers: [AppController],
+  // providers: [AppService],
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    GraphQLModule.forRootAsync({
+      driver: ApolloDriver,
+      imports: [ConfigModule],
+      useFactory: getGraphQlConfig,
+      inject: [ConfigService],
+    }),
     PrismaModule,
-    MovieModule,
-    ReviewModule,
-    ActorModule,
-    PrismaModule,
+    AuthModule,
+    UserModule,
   ],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer) {
-    consumer.apply(LoggingMiddleware).forRoutes('*');
-  }
+export class AppModule {
+  // configure(consumer: MiddlewareConsumer) {
+  //   consumer.apply(LoggingMiddleware).forRoutes('*');
+  // }
 }
 
 // v2

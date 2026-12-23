@@ -1,0 +1,14 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Query {
+  getUser: [userModel!]!
+  test: String!
+}
+
+type userModel {
+  email: String!
+  id: Float!
+  username: String!
+}
